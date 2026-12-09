@@ -63,7 +63,7 @@
   <script>/* theme before first paint: saved choice, else OS, else dark */try{var s=localStorage.getItem("jolero_theme");if(s?s==="light":matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.classList.add("theme-light")}catch(e){}</script>
   <link rel="preload" href="assets/fonts/poppins/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins/Poppins-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/hero-poster.jpg" as="image">
+  <link rel="preload" href="assets/hero-poster.jpg?v=2" as="image">
   <style>
     /* Fonts: Poppins, self-hosted. SIL OFL 1.1, see assets/fonts/OFL.txt. */
 @font-face {
@@ -338,7 +338,7 @@
 <body>
 
   <div class="bg" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg">
+    <video autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg?v=2">
       <source src="assets/hero-loop.mp4" type="video/mp4">
     </video>
   </div>
