@@ -1,6 +1,7 @@
 User-agent: *
 Disallow: /proposals/
 Disallow: /gallery/
+Disallow: /portal/
 Allow: /
 
 Sitemap: https://joleromedia.com/sitemap.xml

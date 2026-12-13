@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="portal-role" content="admin">
+  <!-- Security policy. GitHub Pages cannot send real HTTP headers, so this
+       meta tag is the enforcement point. Scripts are allowed by SHA-256 hash:
+       if you EDIT ANY INLINE <script> on this page you must recompute its
+       hash (shasum -a 256 of the exact script contents, base64) or the
+       script silently stops running. External scripts: same-origin only. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9hUOTyB0SoibSiWOZkJw2eqQFml00iDkRip2DzmnPus=' 'sha256-JssKZq7Zz1tMpFd4T9itCjnPwy3MNAE7DIQFnyVS3Ec='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://hrdjikuadcqrddbeszzb.supabase.co https://jolero-gallery.jolero-gallery-worker.workers.dev; form-action 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta name="robots" content="noindex">
+  <title>Clients | Jolero Media Portal</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../styles.css?v=20261115b">
+  <link rel="stylesheet" href="../portal.css?v=20261115a">
+  <script>/* theme before first paint: saved choice, else OS, else dark */try{var s=localStorage.getItem("jolero_theme");if(s?s==="light":matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.classList.add("theme-light")}catch(e){}</script>
+</head>
+<body>
+
+  <header class="portal-top">
+    <div class="portal-top-inner">
+      <a class="wordmark" href="../../" aria-label="Jolero Media, back to main site"><img class="logo-mark" src="../../assets/logo.svg" alt="" width="40" height="40"><img class="logo-mark logo-mark-dark" src="../../assets/logo-dark.svg" alt="" width="40" height="40"><span class="wordmark-text">JOLERO MEDIA</span></a>
+      <nav class="admin-nav" aria-label="Admin sections">
+        <a href="index.html">Dashboard</a>
+        <a href="projects.html">Projects</a>
+        <a href="galleries.html">Galleries</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="invoices.html">Accounting</a>
+        <a href="contracts.html">Contracts</a>
+        <a href="clients.html" aria-current="page">Clients</a>
+        <a href="crm.html">CRM</a>
+      </nav>
+      <div class="portal-top-right">
+        <button class="link-quiet" id="set-password" type="button" style="font-size:0.8rem;" hidden>Password</button>
+        <button class="link-quiet" id="sign-out" type="button" style="font-size:0.8rem;">Sign out</button>
+        <div class="bell-wrap">
+          <button class="bell-btn" id="bell-btn" type="button" aria-label="Notifications" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <span class="bell-count" id="bell-count" hidden></span>
+          </button>
+          <div class="bell-panel" id="bell-panel" hidden>
+            <div class="bell-panel-head">Notifications
+              <button class="link-quiet" id="bell-read-all" type="button">Mark all read</button>
+            </div>
+            <ol class="bell-list" id="bell-list"></ol>
+          </div>
+        </div>
+        <a href="../" target="_blank" rel="noopener">Client view</a>
+        <button class="link-quiet" id="export-data" type="button" style="font-size:0.8rem;">Back up</button>
+        <button class="link-quiet" id="import-data" type="button" style="font-size:0.8rem;">Restore</button>
+        <input type="file" id="import-file" accept="application/json,.json" hidden>
+        <button class="link-quiet" id="reset-all" type="button" style="font-size:0.8rem;">Erase all</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="portal-shell">
+    <header>
+      <h1 class="portal-h1">Clients</h1>
+      <p class="portal-sub">Who you work with, and everything attached to them.</p>
+    </header>
+    <section class="portal-section" aria-labelledby="cl-h">
+      <h2 id="cl-h">All clients</h2>
+      <div class="project-cards" id="clients"></div>
+      <details class="adder">
+        <summary>Add client</summary>
+        <div class="adder-body">
+          <form class="portal-form" id="add-client">
+            <div class="field"><label for="nc-name">Client name</label><input id="nc-name" name="name" type="text" required></div>
+            <div class="field"><label for="nc-kind">Kind <span class="optional">(e.g. Football club)</span></label><input id="nc-kind" name="kind" type="text"></div>
+            <div class="field"><label for="nc-contact">Contact name</label><input id="nc-contact" name="contactName" type="text"></div>
+            <div class="field"><label for="nc-email">Email</label><input id="nc-email" name="email" type="email"></div>
+            <div class="field"><label for="nc-phone">Phone</label><input id="nc-phone" name="phone" type="tel"></div>
+            <div class="form-actions"><button class="btn btn-primary" type="submit">Add client</button></div>
+          </form>
+        </div>
+      </details>
+    </section>
+    <section class="portal-section" aria-labelledby="reviews-h">
+      <h2 id="reviews-h">Reviews<span class="count" id="reviews-count"></span></h2>
+      <div class="project-cards" id="testimonials"></div>
+    </section>
+  </main>
+
+  <dialog class="pdialog" id="project-dialog" aria-labelledby="pd-title">
+    <div class="pdialog-head">
+      <h3 id="pd-title">Project</h3>
+      <button class="pdialog-close" id="pd-close" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="pdialog-body">
+      <form class="portal-form" id="edit-project">
+        <input type="hidden" name="id">
+        <div class="field field-wide"><label for="ep-title">Title</label><input id="ep-title" name="title" type="text" required></div>
+        <div class="field"><label for="ep-status">Status</label><select id="ep-status" name="status"></select></div>
+        <div class="field"><label for="ep-type">Type</label><select id="ep-type" name="type"></select></div>
+        <div class="field"><label for="ep-shoot">Shoot date</label><input id="ep-shoot" name="shootDate" type="date"></div>
+        <div class="field"><label for="ep-deadline">Delivery deadline</label><input id="ep-deadline" name="deadline" type="date"></div>
+        <div class="field field-wide"><label for="ep-review">Review link <span class="optional">(shown at Review)</span></label><input id="ep-review" name="reviewLink" type="url" placeholder="https://…"></div>
+        <div class="field field-wide"><label for="ep-delivery">Delivery link <span class="optional">(shown at Delivered)</span></label><input id="ep-delivery" name="deliveryLink" type="url" placeholder="https://…"></div>
+        <div class="field field-wide"><label for="ep-notes">Notes</label><textarea id="ep-notes" name="notes" rows="3"></textarea></div>
+        <div class="field field-wide" id="ep-brief"></div>
+        <p class="hint">Saving a status change posts an update to that client's "What's new" feed.</p>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Save changes</button>
+          <button class="btn btn-ghost" type="button" id="pd-cancel">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <footer class="portal-foot">Jolero Media · internal · Phase 1/4 preview running on mock data</footer>
+
+  <script src="../../theme.js?v=20261114"></script>
+  <script src="../supabase-config.js?v=20261013b"></script>
+  <script src="../auth.js?v=20261026"></script>
+  <script src="../data.js?v=20261105"></script>
+  <script src="../store.js?v=20261108"></script>
+  <script src="../admin.js?v=20261109"></script>
+
+  <!-- Set/change your own admin password. Requires a live session, so it can
+       only ever change the account you are signed in as. autocomplete
+       "new-password" makes browsers and password managers offer to generate a
+       strong one and save it — which is a better password than anyone types. -->
+  <dialog class="pdialog" id="pw-dialog">
+    <form method="dialog" id="pw-form">
+      <h2>Set your password</h2>
+      <p class="pdialog-note">
+        For the admin side only. Clients always sign in with a one-time link.
+        Let your browser generate and save one. It'll be stronger than anything
+        you'd invent.
+      </p>
+      <label class="field">
+        <span>New password</span>
+        <input type="password" id="pw-new" autocomplete="new-password" minlength="12" required
+               placeholder="At least 12 characters">
+      </label>
+      <label class="field">
+        <span>Confirm</span>
+        <input type="password" id="pw-confirm" autocomplete="new-password" minlength="12" required
+               placeholder="Type it again">
+      </label>
+      <p class="login-msg" id="pw-msg" role="status" aria-live="polite" hidden></p>
+      <div class="pdialog-actions">
+        <button class="btn btn-ghost" type="button" id="pw-cancel">Cancel</button>
+        <button class="btn btn-primary" type="button" id="pw-save">Save password</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

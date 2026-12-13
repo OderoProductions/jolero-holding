@@ -6,376 +6,515 @@
   <!-- Security policy. GitHub Pages cannot send real HTTP headers, so this
        meta tag is the enforcement point. Scripts are allowed by SHA-256 hash:
        if you EDIT ANY INLINE <script> on this page you must recompute its
-       hash or the script silently stops running. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9hUOTyB0SoibSiWOZkJw2eqQFml00iDkRip2DzmnPus=' 'sha256-D5DfoC1T5oVrskllf5CeCutbKbpNrxMo7uUsnTqdaVo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+       hash (shasum -a 256 of the exact script contents, base64) or the
+       script silently stops running. External scripts: same-origin only. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9hUOTyB0SoibSiWOZkJw2eqQFml00iDkRip2DzmnPus=' 'sha256-JssKZq7Zz1tMpFd4T9itCjnPwy3MNAE7DIQFnyVS3Ec='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://jolero-gallery.jolero-gallery-worker.workers.dev https://hrdjikuadcqrddbeszzb.supabase.co; form-action 'self' https://jolero-gallery.jolero-gallery-worker.workers.dev; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
 
   <!-- ============================================================
-       JOLERO MEDIA — holding page for joleromedia.com
+       JOLERO MEDIA — joleromedia.com
+       Static one-pager. No build step. Deploy this folder as-is to
+       Cloudflare Pages / Netlify / GitHub Pages.
 
-       Temporary "launching soon" page. Single self-contained file
-       (CSS inlined) so it loads instantly.
-
-       WHEN THE FULL SITE IS READY: this repo's custom domain is
-       removed and joleromedia.com is pointed at the main site repo
-       (OderoProductions/jolero-media) instead. Nothing here needs
-       deleting — it just stops being the live page.
-
-       EDIT: launch wording ....... search "LAUNCH LINE"
-             contact details ...... search "CONTACT"
+       QUICK EDIT MAP
+       · Swap portfolio images .... search "SWAP IMAGE" below
+       · Change accent colour ..... styles.css, line 1 (--accent)
+       · Connect the form ......... search "FORMSPREE" below
+       · Add hero video ........... search "HERO VIDEO" below
        ============================================================ -->
 
-  <title>Sports Media Agency in West Sussex | Launching Soon | Jolero Media</title>
-  <meta name="description" content="Jolero Media helps athletes, clubs and brands tell their story through photo and video. Based in West Sussex, working across the UK and internationally. Site launching soon, follow @joleromedia.">
+  <title>Sports Media Agency in West Sussex | Photo &amp; Video | Jolero Media</title>
+  <meta name="description" content="Sports media studio based in West Sussex, UK. We help athletes, clubs and brands tell their story through photo and video, across the UK and internationally.">
   <link rel="canonical" href="https://joleromedia.com/">
   <meta name="theme-color" content="#0A0A0A">
 
-  <!-- Open Graph — this is what shows when the link is shared in an Instagram DM -->
+  <!-- Open Graph / social sharing -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Jolero Media">
   <meta property="og:title" content="Sports Media Agency in West Sussex | Jolero Media">
-  <meta property="og:description" content="We help athletes, clubs and brands tell their story. Sports photo and video, based in West Sussex, working across the UK and internationally. Launching soon.">
+  <meta property="og:description" content="We help athletes, clubs and brands tell their story. Sports photo and video, based in West Sussex, working across the UK and internationally.">
   <meta property="og:url" content="https://joleromedia.com/">
-  <!-- TODO: add a 1200×630 JPG at assets/og.jpg (strong action shot + logo) and
-       uncomment — until then shares show a plain text card. -->
-  <!-- <meta property="og:image" content="https://joleromedia.com/assets/og.jpg"> -->
+  <!-- TODO: export a 1200×630 JPG (a strong action shot + wordmark) and upload as /assets/og.jpg -->
+  <meta property="og:image" content="https://joleromedia.com/assets/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
+  <!-- Favicon (placeholder — replace assets/favicon.svg with final mark; optionally add favicon.ico + apple-touch-icon.png) -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
 
+    <link rel="preload" href="assets/fonts/poppins/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins/Poppins-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261213b">
+  <script>/* theme before first paint: saved choice, else OS, else dark */try{var s=localStorage.getItem("jolero_theme");if(s?s==="light":matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.classList.add("theme-light")}catch(e){}</script>
+
+  <!-- Entrance bootstrap: set .js before first paint so the hero can't flash
+       visible->hidden on slow loads, and carry the stranded-content failsafe
+       inline in case script.js never arrives. script.js re-adding both later
+       is harmless. -->
+  <script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("is-loaded")},1200);</script>
+
+  <!-- Structured data: helps local search for "sports media agency West Sussex" etc. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "Jolero Media",
     "slogan": "Journeys captured. Outcomes remembered.",
-    "description": "Sports media agency in West Sussex. Matchday photography, sports videography and athlete content built for social media, working with athletes, clubs and active brands.",
+    "description": "Sports media studio based in West Sussex, UK. Photography and video for athletes, clubs and brands, across the UK and internationally.",
     "url": "https://joleromedia.com/",
     "email": "info@joleromedia.com",
     "priceRange": "££",
-    "areaServed": ["West Sussex", "Worthing", "Brighton and Hove", "Chichester", "Horsham", "Crawley", "Littlehampton", "Bognor Regis", "East Sussex", "South Coast of England"],
+    "areaServed": ["West Sussex", "Worthing", "Brighton and Hove", "Chichester", "Horsham", "Crawley", "Littlehampton", "Bognor Regis", "East Sussex", "South Coast of England", "United Kingdom"],
     "address": { "@type": "PostalAddress", "addressRegion": "West Sussex", "addressCountry": "GB" },
     "knowsAbout": ["sports media", "sports photography", "sports videography", "matchday coverage", "athlete social media content", "sports brand campaigns"],
+    "founder": [
+      { "@type": "Person", "name": "Christopher", "jobTitle": "Co-founder, shooting and direction" },
+      { "@type": "Person", "name": "Justin", "jobTitle": "Co-founder, edit and post" }
+    ],
     "sameAs": ["https://www.instagram.com/joleromedia/"]
   }
   </script>
 
-  <script>/* theme before first paint: saved choice, else OS, else dark */try{var s=localStorage.getItem("jolero_theme");if(s?s==="light":matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.classList.add("theme-light")}catch(e){}</script>
-  <link rel="preload" href="assets/fonts/poppins/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/poppins/Poppins-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/hero-poster.jpg?v=2" as="image">
-  <style>
-    /* Fonts: Poppins, self-hosted. SIL OFL 1.1, see assets/fonts/OFL.txt. */
-@font-face {
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url('assets/fonts/poppins/Poppins-Light.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('assets/fonts/poppins/Poppins-Regular.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Poppins';
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url('assets/fonts/poppins/Poppins-Italic.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('assets/fonts/poppins/Poppins-Medium.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('assets/fonts/poppins/Poppins-SemiBold.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('assets/fonts/poppins/Poppins-Bold.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url('assets/fonts/poppins/Poppins-ExtraBold.woff2') format('woff2');
-}
-
-:root {
-      color-scheme: dark;
-      --accent: #FF3B30;
-      --accent-ink: #0A0A0A;
-      --ink: #0A0A0A;
-      --paper: #FFFFFF;
-      --paper-60: rgba(255, 255, 255, 0.64);
-      --paper-40: rgba(255, 255, 255, 0.50);
-      --line: rgba(255, 255, 255, 0.10);
-      --backdrop-a: #1A1B1F;
-      --backdrop-b: #101114;
-      --backdrop-c: #0A0A0A;
-      --beam: rgba(255, 255, 255, 0.05);
-      --corner: rgba(255, 255, 255, 0.30);
-      --ghost-border: rgba(255, 255, 255, 0.28);
-      --soft: rgba(255, 255, 255, 0.06);
-      --font-display: "Poppins", "Helvetica Neue", Arial, sans-serif;
-      --font-body: "Poppins", "Helvetica Neue", Arial, sans-serif;
-      --font-mono: "Poppins", "Helvetica Neue", Arial, sans-serif;
-      --gutter: clamp(20px, 5vw, 48px);
-      --radius: 8px;
-    }
-
-    /* Dark only: light mode was removed 2026-11-14. */
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      min-height: 100svh;
-      background: var(--ink);
-      color: var(--paper);
-      font-family: var(--font-body);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: clip;
-      display: flex;
-      flex-direction: column;
-    }
-
-    img, svg { display: block; max-width: 100%; }
-    a { color: inherit; }
-
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius); }
-    ::selection { background: var(--accent); color: var(--accent-ink); }
-
-    /* ---- background: the same black-and-white loop as the main site's
-       hero, under a dark scrim so the type always reads. No separate still
-       underneath (it showed through as a frozen frame); the video's own
-       poster covers the moment before it plays. ---- */
-    .bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background: var(--ink);
-      overflow: hidden;
-    }
-    .bg video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .bg video { opacity: 0.8; }
-    .bg::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(10, 10, 10, 0.92) 0%, rgba(10, 10, 10, 0.45) 45%, rgba(10, 10, 10, 0.55) 100%);
-    }
-
-    /* ---- layout ---- */
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: clamp(56px, 9vh, 96px) var(--gutter) clamp(40px, 6vh, 72px);
-      max-width: 1100px;
-      margin-inline: auto;
-      width: 100%;
-    }
-
-    .wordmark {
-      font-family: var(--font-display);
-      font-size: clamp(1.15rem, 2.4vw, 1.4rem);
-      letter-spacing: 0.04em;
-      text-decoration: none;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.46em;
-    }
-    .wordmark .logo-mark { height: 1.62em; width: auto; flex: none; }
-    .wordmark .logo-mark-dark { display: none; }
-    .theme-btn {
-      position: fixed; top: clamp(16px, 3vw, 30px); right: clamp(16px, 3vw, 30px);
-      z-index: 5; display: grid; place-items: center; width: 42px; height: 42px;
-      color: var(--paper-60); border: 1px solid var(--line); border-radius: var(--radius);
-      transition: color 0.2s ease, border-color 0.2s ease;
-    }
-    .theme-btn:hover { color: var(--paper); border-color: var(--paper-40); }
-    .theme-btn svg { width: 18px; height: 18px; }
-    .wordmark-text { line-height: 1; }
-    .wordmark-dot {
-      display: inline-block;
-      width: 0.28em; height: 0.28em;
-      margin-inline: 0.14em;
-      border-radius: 50%;
-      background: var(--accent);
-      vertical-align: 0.29em;
-    }
-
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: clamp(28px, 5vh, 56px);
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--paper-60);
-    }
-
-    h1 {
-      font-family: var(--font-display);
-      font-weight: 400;
-      text-transform: uppercase;
-      line-height: 0.98;
-      letter-spacing: 0.005em;
-      /* Height-aware as well as width-aware: the headline is four lines, so on
-         short/wide screens vh has to win or the page pushes past the fold. */
-      font-size: clamp(2.2rem, min(8.5vw, 8vh), 5.25rem);
-      margin-top: 16px;
-      position: relative;
-      --dash-gap: 0.2em;
-      --dash-off: min(0.75em, calc(var(--gutter) - 6px));
-    }
-    h1 .line { display: block; }
-    /* red dash in the margin, so all three lines still start in line */
-    h1::before {
-      content: "";
-      position: absolute;
-      left: calc(-1 * var(--dash-off));
-      top: 0.53em;
-      width: calc(var(--dash-off) - var(--dash-gap));
-      height: max(2px, 0.05em);
-      transform: translateY(-50%);
-      background: var(--accent);
-    }
-    .tagline { margin-top: 22px; font-weight: 700; font-size: clamp(1rem, 1.6vw, 1.12rem); }
-    .dot { color: var(--accent); }
-
-    .lede {
-      margin-top: 8px;
-      max-width: 46ch;
-      color: var(--paper-60);
-      font-size: clamp(1rem, 1.6vw, 1.12rem);
-    }
-
-    .ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 38px; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 48px;
-      padding: 12px 26px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      text-decoration: none;
-      border-radius: var(--radius);
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-    .btn-primary { background: var(--accent); color: var(--accent-ink); }
-    .btn-primary:hover { background: #FF574D; }
-    .btn-ghost { border: 1px solid var(--ghost-border); color: var(--paper); }
-    .btn-ghost:hover { border-color: var(--paper); background: var(--soft); }
-    .btn svg { width: 19px; height: 19px; flex: none; }
-
-    /* Footer: just the copyright. */
-    footer {
-      padding: 22px var(--gutter) clamp(28px, 5vh, 48px);
-      max-width: 1100px;
-      margin-inline: auto;
-      width: 100%;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 24px;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--paper-40);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-    }
-  
-    /* Poppins type system */
-    h1 { font-weight: 800; font-size: clamp(2.1rem, min(7vw, 9vh), 5rem); line-height: 1.06; letter-spacing: -0.02em; }
-    .wordmark { font-weight: 700; font-size: clamp(1rem, 1.8vw, 1.1rem); letter-spacing: 0.01em; }
-    .status, footer { font-weight: 300; }
-    @media (max-width: 480px) { .status { font-size: 0.62rem; letter-spacing: 0.12em; } }
-    .btn { font-weight: 700; }
-  </style>
+  <!-- FAQ rich results — keep in sync with the #faq section below -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Which sports do you cover?", "acceptedAnswer": {"@type": "Answer", "text": "Any sport. So far we've covered football, boxing, MMA, rugby, basketball, volleyball, tennis, motorsport and fitness, and the same approach works for any sport with training, competition and a story behind it."}},
+      {"@type": "Question", "name": "Do you work with brands as well as athletes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Activewear and kit brands, gyms, coaches, events and campaigns. We shoot where sport actually happens, so the content feels real to the people you want to reach."}},
+      {"@type": "Question", "name": "Where are you based, and do you travel?", "acceptedAnswer": {"@type": "Answer", "text": "We're based in West Sussex in the UK, and we go where the work is. We shoot right across the UK and take on projects abroad too, so tell us where you are and we'll plan around it."}},
+      {"@type": "Question", "name": "How quickly will I get my content?", "acceptedAnswer": {"@type": "Answer", "text": "Fast enough to post while the moment still matters. We agree a turnaround before every shoot, and social cuts come first."}},
+      {"@type": "Question", "name": "Do I need to be a professional athlete?", "acceptedAnswer": {"@type": "Answer", "text": "No. Academy, semi-pro, grassroots, fight camps or the gym: if you're serious about where you're heading, that's enough."}},
+      {"@type": "Question", "name": "Who owns the content?", "acceptedAnswer": {"@type": "Answer", "text": "You get full use of everything we deliver across your own channels. We may feature selected work in our portfolio unless we agree otherwise."}},
+      {"@type": "Question", "name": "How do we start?", "acceptedAnswer": {"@type": "Answer", "text": "Fill in the form below or message us on Instagram. We reply to every enquiry within 48 hours."}}
+    ]
+  }
+  </script>
 </head>
 <body>
 
-  <div class="bg" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg?v=2">
-      <source src="assets/hero-loop.mp4" type="video/mp4">
-    </video>
+  <a class="skip-link" href="#work">Skip to content</a>
+
+  <!-- ================= NAV ================= -->
+  <!-- Note: the wordmark links use href="#" (empty fragment = top of document).
+       Don't anchor them to an id on this fixed header — browsers won't scroll
+       to a fixed-position element. -->
+  <header class="nav">
+    <div class="nav-inner container">
+      <!-- ============ WORDMARK ============
+           Text version: the red dot sits mid-height between JOLERO and MEDIA.
+
+           LOGO SWAP: when the real logo lands, save it as assets/logo.svg
+           (white/light version — it sits on near-black) and replace the link
+           contents with:
+             <img src="assets/logo.svg" alt="Jolero Media">
+           keeping the <a class="wordmark"> wrapper and its aria-label.
+           Sizing is handled by CSS. Four places use this wordmark:
+           index.html (nav + footer), portal/index.html, portal/admin/index.html.
+           ==================================== -->
+      <a class="wordmark" href="#" aria-label="Jolero Media, back to top"><img class="logo-mark" src="assets/logo.svg" alt="" width="40" height="40"><img class="logo-mark logo-mark-dark" src="assets/logo-dark.svg" alt="" width="40" height="40"><span class="wordmark-text">JOLERO MEDIA</span></a>
+
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#work">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-portal" href="portal/">Client Portal</a>
+      </nav>
+
+      <a class="btn btn-primary nav-cta" href="#contact">Work with us</a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-screen mobile menu -->
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Sections (mobile)">
+      <a href="#work">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="mobile-portal" href="portal/">Client Portal</a>
+    </nav>
+    <a class="btn btn-primary" href="#contact">Work with us</a>
   </div>
 
   <main>
-    <a class="wordmark" href="/" aria-label="Jolero Media"><img class="logo-mark" src="assets/logo.svg" alt="" width="40" height="40"><img class="logo-mark logo-mark-dark" src="assets/logo-dark.svg" alt="" width="40" height="40"><span class="wordmark-text">JOLERO MEDIA</span></a>
 
-    <!-- LAUNCH LINE -->
-    <p class="status">Sports media agency · Site launching soon</p>
+    <!-- ================= HERO ================= -->
+    <section class="hero" aria-label="Intro">
+      <div class="hero-media" aria-hidden="true">
+        <!-- Still frame from the loop. Shows instantly, covers the moment before
+             the video paints, and is what everyone sees if the video is skipped
+             (reduced motion, save-data, or a browser that blocks autoplay). -->
+        <img src="assets/hero-poster-v3.jpg" alt="" fetchpriority="high" width="1280" height="720">
 
-    <!-- Same headline as the main site's hero -->
-    <h1>
-      <span class="line">We help athletes,</span>
-      <span class="line">clubs and brands</span>
-      <span class="line">tell their story<span class="dot">.</span></span>
-    </h1>
+        <!-- ============ HERO VIDEO ============
+             MP4 only, deliberately: VP9/WebM came out LARGER than H.264 for this
+             footage even at aggressive settings, and browsers prefer WebM when
+             offered — so shipping one would have made it slower, not faster.
+             · 1280x720, ~1.9 MB, no audio or timecode track, faststart.
+             · muted + playsinline are REQUIRED for autoplay on mobile.
+             · script.js pauses it for anyone with reduced motion set.
+             · Tune how strongly it reads via --hero-video-opacity in styles.css. -->
+        <video class="hero-video" autoplay muted loop playsinline preload="auto"
+               poster="assets/hero-poster-v3.jpg">
+          <source src="assets/hero-loop-v2.mp4" type="video/mp4">
+        </video>
 
-    <p class="tagline">Journeys captured. Outcomes remembered.</p>
-    <p class="lede">The full site is on its way. Until then, the work lives on Instagram.</p>
+        <div class="hero-scrim"></div>
+      </div>
 
-    <!-- CONTACT -->
-    <div class="ctas">
-      <a class="btn btn-primary" href="https://www.instagram.com/joleromedia/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
-        Follow @joleromedia
-      </a>
-      <a class="btn btn-ghost" href="mailto:info@joleromedia.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        Enquire
-      </a>
-    </div>
+
+      <div class="hero-content container">
+        <h1 class="hero-title">
+          <span class="line"><span class="line-inner">We help athletes,</span></span>
+          <span class="line"><span class="line-inner">clubs and brands</span></span>
+          <span class="line"><span class="line-inner">tell their story<span class="dot">.</span></span></span>
+        </h1>
+        <p class="hero-sub">
+          <span class="hero-tagline">Journeys captured. Outcomes remembered.</span>
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#contact">Work with us</a>
+          <a class="btn btn-ghost" href="#work">See our projects</a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================= WORK ================= -->
+    <section class="section" id="work" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="work-heading">Featured projects<span class="dot">.</span></h2>
+          <p class="section-sub">
+            Match days, showcase tapes and brand shoots, cut for the platforms
+            where careers get noticed.
+          </p>
+        </div>
+
+        <!-- ============ FEATURED PROJECTS ============
+             Each tile links to its own page in projects/<slug>/index.html.
+             Three across, two rows on desktop, with QLVR top middle; a
+             sideways swipe on phones and tablets, QLVR first. QLVR's video
+             always plays; the others play a short silent loop while the mouse
+             is over them (script.js). Tiles are 4:3, cropped
+             from each cover shot, so keep the subject near the middle.
+             To add a project: copy a tile + a project folder, and add the
+             new page to sitemap.xml.
+             ============================================ -->
+        <div class="work-grid project-grid featured-row">
+          <a class="work-tile project-tile reveal" href="projects/muay-thai-tom/">
+            <img src="assets/projects/muay-thai-tom/tom-guard.webp" alt="Tomasz Utczinski in his guard in the ring, wearing white and gold gloves" loading="lazy" width="1080" height="1440">
+            <video class="tile-video tile-hover" src="assets/projects/muay-thai-tom/tom-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <span class="project-caption">
+              <span class="tag">Muay Thai</span>
+              <span class="project-name">Muay Thai Tom</span>
+            </span>
+          </a>
+          <!-- QLVR: the headline project, top middle on desktop and first on
+               phones, with the website edit playing silently over its still -->
+          <a class="work-tile project-tile project-tile-feature reveal" href="projects/qlvr/">
+            <img src="assets/projects/qlvr/qlvr-shot-04.webp" alt="A runner in the QLVR ENDVR with her hands on her hips on the track" loading="lazy" width="1920" height="1440">
+            <img class="tile-logo tile-logo-wide" src="assets/logos/qlvr-white.png" alt="" aria-hidden="true">
+            <video class="tile-video" src="assets/projects/qlvr/qlvr-tile.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+            <span class="project-caption">
+              <span class="tag">Brand Campaign</span>
+              <span class="project-name">QLVR</span>
+            </span>
+          </a>
+          <a class="work-tile project-tile reveal" href="projects/worthing-fc/">
+            <img src="assets/projects/worthing-fc/dominic-arms-crossed.webp" alt="Dominic Johnson-Fisher in the Worthing FC away kit on the pitch" loading="lazy" width="1440" height="1080">
+            <img class="tile-logo" src="assets/logos/worthing-fc-white.svg" alt="" aria-hidden="true">
+            <video class="tile-video tile-hover" src="assets/projects/worthing-fc/dominic-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <span class="project-caption">
+              <span class="tag">Football</span>
+              <span class="project-name">Worthing FC</span>
+            </span>
+          </a>
+          <a class="work-tile project-tile reveal" href="projects/greenpower/">
+            <img src="assets/projects/greenpower/greenpower-team-car.webp" alt="A Greenpower race team in green overalls celebrating round their car on the grid" loading="lazy" width="1080" height="1350">
+            <img class="tile-logo tile-logo-wide" src="assets/logos/greenpower-white.svg" alt="" aria-hidden="true">
+            <video class="tile-video tile-hover" src="assets/projects/greenpower/greenpower-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <span class="project-caption">
+              <span class="tag">Motorsport</span>
+              <span class="project-name">Greenpower</span>
+            </span>
+          </a>
+          <a class="work-tile project-tile reveal" href="projects/k-all-stars-volleyball/">
+            <img src="assets/projects/k-all-stars-volleyball/kas-tile.webp" alt="A K-Allstars player in pink smiling as the teams shake hands" loading="lazy" width="1440" height="1080">
+            <img class="tile-logo" src="assets/logos/k-allstars-white.png" alt="" aria-hidden="true">
+            <video class="tile-video tile-hover" src="assets/projects/k-all-stars-volleyball/k-all-stars-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <span class="project-caption">
+              <span class="tag">Volleyball</span>
+              <span class="project-name">K-Allstars Volleyball</span>
+            </span>
+          </a>
+          <a class="work-tile project-tile reveal" href="projects/coach-manowar/">
+            <img src="assets/projects/coach-manowar/coach-0057.webp" alt="Coach Andre laughing in the ManoWar gym" loading="lazy" width="1080" height="1440">
+            <video class="tile-video tile-hover" src="assets/projects/coach-manowar/coach-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <span class="project-caption">
+              <span class="tag">Personal Training</span>
+              <span class="project-name">Coach ManoWar</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHO WE SHOOT ================= -->
+    <section class="section section-alt" id="audiences" aria-labelledby="audiences-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="audiences-heading">What we do<span class="dot">.</span></h2>
+          <p class="section-tagline">Sport and the people behind it.</p>
+        </div>
+        <div class="audience-grid">
+          <article class="audience reveal">
+            <h3>Athletes</h3>
+            <p>From academy to pro. We help you grow a following that scouts and sponsors can't ignore, with content that shows you at your best, every week, not just on highlight days.</p>
+            <a href="#contact">Get seen<span aria-hidden="true"> →</span></a>
+          </article>
+          <article class="audience reveal">
+            <h3>Clubs &amp; Teams</h3>
+            <p>Match days, squad shoots and season stories. We help you fill the stands, keep your sponsors renewing and make your club look like the level you're chasing.</p>
+            <a href="#contact">Cover your season<span aria-hidden="true"> →</span></a>
+          </article>
+          <article class="audience reveal">
+            <h3>Brands &amp; Gyms</h3>
+            <p>Kit, campaigns and community. We help activewear labels, gyms and sports brands make content that feels like the real thing, because we shoot it where sport actually happens.</p>
+            <a href="#contact">Build your campaign<span aria-hidden="true"> →</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="about-heading">Who we are<span class="dot">.</span></h2>
+          <p class="section-tagline">Behind the lens.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p>
+              We met at school around ten years ago, over Media GCSE projects and on
+              the basketball court, before life took us in different directions.
+            </p>
+            <p>
+              Christopher stayed in the creative world, building a career in sports
+              broadcasting before going full-time freelance with <a href="https://www.oderoproductions.com/" target="_blank" rel="noopener">Odero Productions</a>.
+              Justin went into finance and the corporate world. In 2024 he picked
+              up his first camera for a trip to the Philippines, and it soon started
+              coming with him to basketball courts and sporting events.
+            </p>
+            <p>
+              That camera brought us back together. Catch-ups turned into ideas, and
+              JOLERO followed.
+            </p>
+            <p>
+              Today we're a sports media studio based in West Sussex, working across
+              the South Coast and beyond. We both shoot and edit. Christopher's
+              strength is capturing the action and finding the shot. Justin's is
+              shaping the final piece through creative direction, editing and colour
+              grading. Our work covers MMA, football, boxing, fitness, basketball,
+              tennis and more.
+            </p>
+            <p>
+              Two paths, one passion for sport. Every frame, built together.
+            </p>
+          </div>
+
+          <!-- Founder photos, side by side (the second sits a little lower on
+               desktop). The Higgsfield court photo is still in assets as
+               founders-court.webp if we want it back. -->
+          <div class="founders-block reveal">
+            <div class="founders">
+              <figure class="founder">
+                <img src="assets/founder-justin.webp" alt="Justin, co-founder of Jolero Media, checking a shot on his camera on a tennis court" loading="lazy" width="1200" height="1800">
+                <figcaption><strong>Justin</strong></figcaption>
+              </figure>
+              <figure class="founder">
+                <img src="assets/founder-christopher.webp" alt="Christopher, co-founder of Jolero Media, smiling at a picnic table on Brighton beach with his camera" loading="lazy" width="1200" height="1800">
+                <figcaption><strong>Christopher</strong></figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section section-alt" id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="faq-heading">FAQs<span class="dot">.</span></h2>
+        </div>
+        <!-- Keep these in sync with the FAQPage JSON-LD in <head> -->
+        <div class="faq reveal">
+          <details>
+            <summary>Which sports do you cover?</summary>
+            <div class="faq-body"><p class="faq-a">Any sport. So far we've covered football, boxing, MMA, rugby, basketball, volleyball, tennis, motorsport and fitness, and the same approach works for any sport with training, competition and a story behind it.</p></div>
+          </details>
+          <details>
+            <summary>Do you work with brands as well as athletes?</summary>
+            <div class="faq-body"><p class="faq-a">Yes. Activewear and kit brands, gyms, coaches, events and campaigns. We shoot where sport actually happens, so the content feels real to the people you want to reach.</p></div>
+          </details>
+          <details>
+            <summary>Where are you based, and do you travel?</summary>
+            <div class="faq-body"><p class="faq-a">We're based in West Sussex in the UK, and we go where the work is. We shoot right across the UK and take on projects abroad too, so tell us where you are and we'll plan around it.</p></div>
+          </details>
+          <details>
+            <summary>How quickly will I get my content?</summary>
+            <div class="faq-body"><p class="faq-a">Fast enough to post while the moment still matters. We agree a turnaround before every shoot, and social cuts come first.</p></div>
+          </details>
+          <details>
+            <summary>Do I need to be a professional athlete?</summary>
+            <div class="faq-body"><p class="faq-a">No. Academy, semi-pro, grassroots, fight camps or the gym: if you're serious about where you're heading, that's enough.</p></div>
+          </details>
+          <details>
+            <summary>Who owns the content?</summary>
+            <div class="faq-body"><p class="faq-a">You get full use of everything we deliver across your own channels. We may feature selected work in our portfolio unless we agree otherwise.</p></div>
+          </details>
+          <details>
+            <summary>How do we start?</summary>
+            <div class="faq-body"><p class="faq-a">Fill in the form below or message us on Instagram. We reply to every enquiry within 48 hours.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="contact-heading">Contact us<span class="dot">.</span></h2>
+          <p class="section-sub">Takes about a minute. The more we know, the better we can help.</p>
+        </div>
+
+        <div class="contact-grid">
+          <aside class="contact-aside reveal">
+            <p class="contact-lead">Fastest reply? DM us.</p>
+            <a class="btn btn-primary btn-block" href="https://www.instagram.com/joleromedia/" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+              @joleromedia
+            </a>
+            <a class="btn btn-ghost btn-block" href="mailto:info@joleromedia.com">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              info@joleromedia.com
+            </a>
+            <p class="muted contact-note">
+              We reply to every enquiry within 48 hours.
+              Based in West Sussex, UK · working across the UK and internationally.
+            </p>
+          </aside>
+
+          <!-- ============ WHERE THIS GOES ============
+               Our own gallery worker (jolero-gallery/worker), which keeps
+               each enquiry and emails info@joleromedia.com with the sender
+               as reply-to, so you can answer straight from your inbox.
+               No third-party form service and no monthly cap. script.js
+               posts it with fetch and shows the thank-you in place.
+               ========================================= -->
+          <form class="contact-form reveal" id="contact-form" action="https://jolero-gallery.jolero-gallery-worker.workers.dev/enquiry" method="POST" novalidate>
+            <!-- Honeypot: hidden from people, catches bots. Leave as-is. -->
+            <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <!-- Seven fields, five required. Field names match what the
+                 gallery worker already reads (level = who they are), so the
+                 enquiry email needs no server change. -->
+            <div class="field">
+              <label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="f-level">Who are you?</label>
+              <select id="f-level" name="level" required>
+                <option value="" selected disabled>Select…</option>
+                <option>Athlete</option>
+                <option>Club or team</option>
+                <option>Brand or gym</option>
+                <option>Coach or PT</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-looking">What are you looking for?</label>
+              <select id="f-looking" name="looking_for" required>
+                <option value="" selected disabled>Select…</option>
+                <option>Ongoing monthly content</option>
+                <option>One-off shoot</option>
+                <option>Event coverage</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-instagram">Instagram <span class="optional">(optional)</span></label>
+              <input id="f-instagram" name="instagram" type="text" placeholder="@yourhandle">
+            </div>
+            <div class="field">
+              <label for="f-budget">Budget <span class="optional">(optional)</span></label>
+              <select id="f-budget" name="budget">
+                <option value="" selected>Select…</option>
+                <option>Under £250</option>
+                <option>£250 to £500</option>
+                <option>£500 to £1,000</option>
+                <option>£1,000+</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="field field-wide">
+              <label for="f-message">Message</label>
+              <textarea id="f-message" name="message" rows="5" placeholder="Tell us about the project: your sport, what you need, any dates." required></textarea>
+            </div>
+            <p class="form-error" id="form-error" hidden>Something went wrong sending that. Try again, or email us directly.</p>
+
+            <div class="field field-wide">
+              <button class="btn btn-primary btn-block" type="submit" id="form-submit">Send enquiry</button>
+            </div>
+          </form>
+
+          <div class="form-success reveal" id="form-success" hidden tabindex="-1">
+            <p class="form-success-title">Received<span class="dot">.</span></p>
+            <p>Thanks. We'll come back to you within 48 hours. In the meantime, <a href="https://www.instagram.com/joleromedia/" target="_blank" rel="noopener">follow @joleromedia</a> to see what we're shooting this week.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <span>© 2026 Jolero Media</span>
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <a class="footer-portal" href="privacy.html">Privacy</a>
+        <p>© 2026 Jolero Media</p>
+      </div>
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <a class="wordmark" href="#" aria-label="Jolero Media, back to top"><img class="logo-mark" src="assets/logo.svg" alt="" width="40" height="40"><img class="logo-mark logo-mark-dark" src="assets/logo-dark.svg" alt="" width="40" height="40"><span class="wordmark-text">JOLERO MEDIA</span></a>
+          <a class="footer-ig" href="https://www.instagram.com/joleromedia/" target="_blank" rel="noopener" aria-label="Jolero Media on Instagram">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        </div>
+        <p class="footer-slogan">Journeys captured<span class="dot">.</span> Outcomes remembered<span class="dot">.</span></p>
+      </div>
+      <div class="footer-right">
+        <a class="footer-portal" href="portal/">Client Portal</a>
+      </div>
+    </div>
   </footer>
 
-  <script src="theme.js?v=20261115b"></script>
+  <script src="theme.js?v=20261114"></script>
+  <script src="script.js?v=20261206"></script>
 </body>
 </html>

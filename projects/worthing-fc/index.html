@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Same security policy as index.html / privacy.html. The inline theme
+       script below is byte-identical to theirs, so the same hash covers it. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9hUOTyB0SoibSiWOZkJw2eqQFml00iDkRip2DzmnPus=' 'sha256-JssKZq7Zz1tMpFd4T9itCjnPwy3MNAE7DIQFnyVS3Ec='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://jolero-gallery.jolero-gallery-worker.workers.dev; media-src 'self' https://jolero-gallery.jolero-gallery-worker.workers.dev; font-src 'self'; connect-src 'self' https://hrdjikuadcqrddbeszzb.supabase.co; form-action 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+
+  <!-- ============================================================
+       PROJECT — Worthing FC  (multi-piece: see PIECE 01 below)
+       · Write-up: replace the TODO copy in the three sections below.
+       · Gallery: SWAP IMAGE — replace each placeholder src with a real shot
+         in assets/projects/worthing-fc/ (portrait 4:5 looks best), keep
+         width/height and write a real alt. Add or remove <figure>s freely.
+       · Cover image on the homepage tile lives in index.html.
+       ============================================================ -->
+
+  <title>Worthing FC | Featured Project | Jolero Media</title>
+  <meta name="description" content="Worthing FC player signing video for Dominic Johnson-Fisher, filmed at short notice at the stadium and delivered within about three hours. By Jolero Media, West Sussex.">
+  <link rel="canonical" href="https://joleromedia.com/projects/worthing-fc/">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jolero Media">
+  <meta property="og:title" content="Worthing FC | Jolero Media">
+  <meta property="og:description" content="Player signing video for Worthing FC, filmed at short notice and delivered within about three hours.">
+  <meta property="og:image" content="https://joleromedia.com/assets/projects/worthing-fc/dominic-scarf-pitch.webp">
+  <meta property="og:url" content="https://joleromedia.com/projects/worthing-fc/">
+
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../styles.css?v=20261213b">
+  <script>/* theme before first paint: saved choice, else OS, else dark */try{var s=localStorage.getItem("jolero_theme");if(s?s==="light":matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.classList.add("theme-light")}catch(e){}</script>
+  <script src="../../reveal.js?v=20261115"></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#legal-main">Skip to content</a>
+
+  <header class="nav is-scrolled legal-nav">
+    <div class="nav-inner container">
+      <a class="wordmark" href="../../index.html" aria-label="Jolero Media, home"><img class="logo-mark" src="../../assets/logo.svg" alt="" width="40" height="40"><img class="logo-mark logo-mark-dark" src="../../assets/logo-dark.svg" alt="" width="40" height="40"><span class="wordmark-text">JOLERO MEDIA</span></a>
+
+      <nav class="nav-links" aria-label="Sections">
+        <a href="../../index.html#work">All projects</a>
+        <a href="../../index.html#about">About</a>
+        <a href="../../index.html#contact">Contact</a>
+        <a class="nav-portal" href="../../portal/">Client Portal</a>
+      </nav>
+
+      <a class="btn btn-primary nav-cta" href="../../index.html#contact">Work with us</a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Sections (mobile)">
+      <a href="../../index.html#work">All projects</a>
+      <a href="../../index.html#about">About</a>
+      <a href="../../index.html#contact">Contact</a>
+      <a class="mobile-portal" href="../../portal/">Client Portal</a>
+    </nav>
+    <a class="btn btn-primary" href="../../index.html#contact">Work with us</a>
+  </div>
+
+  <main id="legal-main" class="legal project-page">
+
+    <!-- Hero still. Swap the image to change the page's backdrop. -->
+    <header class="project-hero">
+      <img class="project-hero-img project-hero-img-high" src="../../assets/projects/worthing-fc/dominic-scarf-pitch.webp" alt="" width="1440" height="1080">
+      <div class="container project-hero-inner">
+        <img class="project-logo" src="../../assets/logos/worthing-fc-white.svg" alt="Worthing FC crest" height="72">
+        <h1>Worthing FC<span class="dot">.</span></h1>
+        <p class="legal-lede">
+          Our work with the club, from new signings to matchday.
+        </p>
+      </div>
+    </header>
+
+    <!-- ============ PIECE 01 ============
+         Each piece of work for this client is its own <section class="project-piece">.
+         To add the next one (e.g. matchday goals), copy this whole section,
+         change the number, title, copy, video and stills, and delete the
+         "coming soon" block further down. -->
+    <section class="project-piece" aria-labelledby="piece-01">
+      <div class="container legal-inner">
+        <h2 id="piece-01">Dominic Johnson-Fisher</h2>
+        <p class="piece-label">Player signing</p>
+        <p>
+          Signing announcements all start to look the same: a handshake, a
+          scarf, a quote about being delighted to join. For Dominic we wanted
+          the club's new number 9 to feel like an arrival, not a press release.
+        </p>
+      </div>
+
+      <!-- The director's cut, self-hosted on the gallery worker under
+           site/worthing-fc/ (jolero-gallery site-put) and played by clips.js,
+           like every other project film. -->
+      <div class="container">
+        <div class="clip-rail clip-rail-film" data-clips>
+          <figure class="clip">
+            <div class="clip-frame">
+              <video src="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/worthing-fc/dominic-signing-v1.mp4" poster="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/worthing-fc/dominic-signing-v1.jpg" controls playsinline preload="none" data-film aria-label="Dominic Johnson-Fisher, Worthing FC player signing video (director's cut)"></video>
+              <button class="clip-sound" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="icon icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9.5l4.5 5M21.5 9.5l-4.5 5"/></svg><svg class="icon icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+            </div>
+            <figcaption>Dominic Johnson-Fisher, Worthing FC player signing video (director's cut)</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="container legal-inner">
+        <h3>The brief</h3>
+        <p>
+          Worthing FC called us in at short notice to announce the signing. They
+          needed his arrival captured properly and ready to post while the news
+          was still news.
+        </p>
+
+        <h3>What we made</h3>
+        <p>
+          We headed straight to the stadium and filmed a short interview with
+          Dominic. Then we spent the rest of our time on the shots that make it
+          feel like film rather than an announcement: Dominic looking out over
+          the pitch from the stand, the name and number on his back, close-ups
+          of the crest, and portraits across three different kits, all with a
+          warm, filmic grade.
+        </p>
+        <p>
+          From that one visit the club got two separate edits: a punchy signing
+          announcement and a standalone interview. We then put together this
+          director's cut, bringing the two together with B-roll laid over the
+          interview, so the whole story lands in under a minute.
+        </p>
+
+        <h3>The result</h3>
+        <p>
+          Both edits were with the club roughly three hours after we wrapped, and
+          that includes getting back, offloading the footage and cutting it.
+          Short notice in, same-day announcement out.
+        </p>
+      </div>
+
+      <div class="container">
+        <div class="work-grid project-grid project-gallery project-gallery-43">
+          <figure class="work-tile"><img src="../../assets/projects/worthing-fc/dominic-profile-stand.webp" alt="Dominic Johnson-Fisher in the Worthing FC home shirt, looking out over the pitch from the stand" loading="lazy" width="1440" height="1080"></figure>
+          <figure class="work-tile"><img src="../../assets/projects/worthing-fc/dominic-back-black-9.webp" alt="Dominic Johnson-Fisher from behind in the black number 9 shirt, facing the main stand" loading="lazy" width="1440" height="1080"></figure>
+          <figure class="work-tile"><img src="../../assets/projects/worthing-fc/dominic-crest-closeup.webp" alt="Close-up of the Worthing Football Club crest on the white away shirt" loading="lazy" width="1440" height="1080"></figure>
+          <figure class="work-tile"><img src="../../assets/projects/worthing-fc/dominic-back-red-9-balcony.webp" alt="Dominic Johnson-Fisher leaning on the rail in the red number 9 shirt, overlooking the pitch" loading="lazy" width="1440" height="1080"></figure>
+          <figure class="work-tile"><img src="../../assets/projects/worthing-fc/dominic-ball-shoulder.webp" alt="Low-angle portrait of Dominic Johnson-Fisher with a ball on his shoulder against the sky" loading="lazy" width="1440" height="1080"></figure>
+          <figure class="work-tile"><img src="../../assets/projects/worthing-fc/dominic-arms-crossed.webp" alt="Dominic Johnson-Fisher with arms crossed on the halfway line in the white away kit" loading="lazy" width="1440" height="1080"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PIECE 02 ============
+         Clips are hosted on the gallery worker under site/worthing-fc/
+         (jolero-gallery site-put). clips.js plays each one silently while
+         it's on screen. -->
+    <section class="project-piece" aria-labelledby="piece-02">
+      <div class="container legal-inner">
+        <h2 id="piece-02">Worthing 3-0 Horsham</h2>
+        <p class="piece-label">Matchday</p>
+        <p>
+          Matchday highlights for the club's socials. We covered the 1st team's
+          home game against Horsham and caught all three goals in a 3-0 win.
+        </p>
+      </div>
+
+      <div class="container">
+        <div class="clip-rail clip-rail-goals" data-clips>
+          <figure class="clip">
+            <div class="clip-frame">
+              <video src="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/worthing-fc/goal-1-0-v1.mp4" poster="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/worthing-fc/goal-1-0-v1.jpg" muted loop playsinline controls preload="none" aria-label="Worthing's first goal against Horsham"></video>
+              
+            </div>
+            <figcaption>1-0</figcaption>
+          </figure>
+          <figure class="clip">
+            <div class="clip-frame">
+              <video src="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/worthing-fc/goal-2-0-v1.mp4" poster="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/worthing-fc/goal-2-0-v1.jpg" muted loop playsinline controls preload="none" aria-label="Worthing's second goal against Horsham"></video>
+              <button class="clip-sound" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="icon icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9.5l4.5 5M21.5 9.5l-4.5 5"/></svg><svg class="icon icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+            </div>
+            <figcaption>2-0</figcaption>
+          </figure>
+          <figure class="clip">
+            <div class="clip-frame">
+              <video src="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/worthing-fc/goal-3-0-v1.mp4" poster="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/worthing-fc/goal-3-0-v1.jpg" muted loop playsinline controls preload="none" aria-label="Worthing's third goal against Horsham"></video>
+              <button class="clip-sound" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="icon icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9.5l4.5 5M21.5 9.5l-4.5 5"/></svg><svg class="icon icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+            </div>
+            <figcaption>3-0</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="container legal-inner">
+        <h3>The brief</h3>
+        <p>
+          Standard matchday content for social media: the goals, cut vertical
+          and ready to post.
+        </p>
+
+        <h3>What we made</h3>
+        <p>
+          A highlight clip for each goal. Some of the goals were filmed from two
+          angles, so the edits show the moment from more than one view instead
+          of relying on a single wide shot.
+        </p>
+
+        <h3>The result</h3>
+        <p>
+          All three were with the club the next day, so the highlights went out
+          while the win was still the talking point.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ PIECE 03 ============ -->
+    <section class="project-piece" aria-labelledby="piece-03">
+      <div class="container legal-inner">
+        <h2 id="piece-03">IMAX 70mm vs Standard</h2>
+        <p class="piece-label">Social trend</p>
+        <p>
+          When The Odyssey came out, IMAX 70mm was everywhere, and clips
+          comparing the full IMAX frame with a standard one became a trend of
+          their own. We put Worthing FC's matchday through the same comparison.
+        </p>
+      </div>
+
+      <div class="container">
+        <div class="clip-rail clip-rail-imax" data-clips data-carousel>
+          <figure class="clip">
+            <div class="clip-frame">
+              <video src="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/worthing-fc/imax-01-v1.mp4" poster="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/worthing-fc/imax-01-v1.jpg" muted loop playsinline controls preload="none" aria-label="The walkout, opening from a standard frame to IMAX 70mm"></video>
+              <button class="clip-sound" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="icon icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9.5l4.5 5M21.5 9.5l-4.5 5"/></svg><svg class="icon icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+            </div>
+            <figcaption>01 · Walkout</figcaption>
+          </figure>
+          <figure class="clip">
+            <div class="clip-frame">
+              <video src="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/worthing-fc/imax-02-v1.mp4" poster="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/worthing-fc/imax-02-v1.jpg" muted loop playsinline controls preload="none" aria-label="The team line-up, opening from a standard frame to IMAX 70mm"></video>
+              <button class="clip-sound" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="icon icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9.5l4.5 5M21.5 9.5l-4.5 5"/></svg><svg class="icon icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+            </div>
+            <figcaption>02 · Line-up</figcaption>
+          </figure>
+          <figure class="clip">
+            <div class="clip-frame">
+              <video src="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/worthing-fc/imax-03-v1.mp4" poster="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/worthing-fc/imax-03-v1.jpg" muted loop playsinline controls preload="none" aria-label="A set piece, opening from a standard frame to IMAX 70mm"></video>
+              <button class="clip-sound" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="icon icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9.5l4.5 5M21.5 9.5l-4.5 5"/></svg><svg class="icon icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+            </div>
+            <figcaption>03 · Set piece</figcaption>
+          </figure>
+          <figure class="clip">
+            <div class="clip-frame">
+              <video src="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/worthing-fc/imax-04-v1.mp4" poster="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/worthing-fc/imax-04-v1.jpg" muted loop playsinline controls preload="none" aria-label="Action in the box, opening from a standard frame to IMAX 70mm"></video>
+              <button class="clip-sound" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="icon icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9.5l4.5 5M21.5 9.5l-4.5 5"/></svg><svg class="icon icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+            </div>
+            <figcaption>04 · In the box</figcaption>
+          </figure>
+          <figure class="clip">
+            <div class="clip-frame">
+              <video src="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/worthing-fc/imax-05-v1.mp4" poster="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/worthing-fc/imax-05-v1.jpg" muted loop playsinline controls preload="none" aria-label="A goal kick, opening from a standard frame to IMAX 70mm"></video>
+              <button class="clip-sound" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="icon icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9.5l4.5 5M21.5 9.5l-4.5 5"/></svg><svg class="icon icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+            </div>
+            <figcaption>05 · Goal kick</figcaption>
+          </figure>
+        </div>
+        <div class="rail-controls" hidden>
+          <button class="rail-btn" type="button" aria-label="Previous clip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <span class="rail-count">01 / 05</span>
+          <button class="rail-btn" type="button" aria-label="Next clip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+
+      <div class="container legal-inner">
+        <h3>What we made</h3>
+        <p>
+          A five-part carousel from the same game: the walkout, the team
+          line-up, a set piece, action in the box and a goal kick. Each one
+          starts in a standard widescreen frame, then opens up to the full
+          height of the 70mm frame.
+        </p>
+
+        <h3>Why we did it</h3>
+        <p>
+          Jumping on a trend while it's live draws people in, and it gave us
+          room to be creative and make something different from the usual
+          matchday posts. Most clubs at Worthing's level don't have the creative
+          or media resources for content like this, which is exactly why we
+          wanted to do it.
+        </p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="project-next">
+        <a class="btn btn-ghost" href="../../index.html#work">All projects</a>
+        <a class="btn btn-ghost" href="../greenpower/">Next: Greenpower →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <a class="footer-portal" href="../../privacy.html">Privacy</a>
+        <p>© 2026 Jolero Media</p>
+      </div>
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <a class="wordmark" href="../../index.html" aria-label="Jolero Media, home"><img class="logo-mark" src="../../assets/logo.svg" alt="" width="40" height="40"><img class="logo-mark logo-mark-dark" src="../../assets/logo-dark.svg" alt="" width="40" height="40"><span class="wordmark-text">JOLERO MEDIA</span></a>
+          <a class="footer-ig" href="https://www.instagram.com/joleromedia/" target="_blank" rel="noopener" aria-label="Jolero Media on Instagram">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        </div>
+        <p class="footer-slogan">Journeys captured<span class="dot">.</span> Outcomes remembered<span class="dot">.</span></p>
+      </div>
+      <div class="footer-right">
+        <a class="footer-portal" href="../../portal/">Client Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../nav.js?v=20261210" defer></script>
+  <script src="../../theme.js?v=20261114"></script>
+  <script src="../../clips.js?v=20261013" defer></script>
+  <script src="../../lightbox.js?v=20261013" defer></script>
+</body>
+</html>

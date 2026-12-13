@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="portal-role" content="admin">
+  <!-- Security policy. GitHub Pages cannot send real HTTP headers, so this
+       meta tag is the enforcement point. Scripts are allowed by SHA-256 hash:
+       if you EDIT ANY INLINE <script> on this page you must recompute its
+       hash (shasum -a 256 of the exact script contents, base64) or the
+       script silently stops running. External scripts: same-origin only. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9hUOTyB0SoibSiWOZkJw2eqQFml00iDkRip2DzmnPus=' 'sha256-JssKZq7Zz1tMpFd4T9itCjnPwy3MNAE7DIQFnyVS3Ec='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://hrdjikuadcqrddbeszzb.supabase.co; form-action 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta name="robots" content="noindex">
+  <title>Accounting | Jolero Media Portal</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../styles.css?v=20261115b">
+  <link rel="stylesheet" href="../portal.css?v=20261115a">
+  <script>/* theme before first paint: saved choice, else OS, else dark */try{var s=localStorage.getItem("jolero_theme");if(s?s==="light":matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.classList.add("theme-light")}catch(e){}</script>
+</head>
+<body>
+
+  <header class="portal-top">
+    <div class="portal-top-inner">
+      <a class="wordmark" href="../../" aria-label="Jolero Media, back to main site"><img class="logo-mark" src="../../assets/logo.svg" alt="" width="40" height="40"><img class="logo-mark logo-mark-dark" src="../../assets/logo-dark.svg" alt="" width="40" height="40"><span class="wordmark-text">JOLERO MEDIA</span></a>
+      <nav class="admin-nav" aria-label="Admin sections">
+        <a href="index.html">Dashboard</a>
+        <a href="projects.html">Projects</a>
+        <a href="galleries.html">Galleries</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="invoices.html" aria-current="page">Accounting</a>
+        <a href="contracts.html">Contracts</a>
+        <a href="clients.html">Clients</a>
+        <a href="crm.html">CRM</a>
+      </nav>
+      <div class="portal-top-right">
+        <button class="link-quiet" id="set-password" type="button" style="font-size:0.8rem;" hidden>Password</button>
+        <button class="link-quiet" id="sign-out" type="button" style="font-size:0.8rem;">Sign out</button>
+        <div class="bell-wrap">
+          <button class="bell-btn" id="bell-btn" type="button" aria-label="Notifications" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <span class="bell-count" id="bell-count" hidden></span>
+          </button>
+          <div class="bell-panel" id="bell-panel" hidden>
+            <div class="bell-panel-head">Notifications
+              <button class="link-quiet" id="bell-read-all" type="button">Mark all read</button>
+            </div>
+            <ol class="bell-list" id="bell-list"></ol>
+          </div>
+        </div>
+        <a href="../" target="_blank" rel="noopener">Client view</a>
+        <button class="link-quiet" id="export-data" type="button" style="font-size:0.8rem;">Back up</button>
+        <button class="link-quiet" id="import-data" type="button" style="font-size:0.8rem;">Restore</button>
+        <input type="file" id="import-file" accept="application/json,.json" hidden>
+        <button class="link-quiet" id="reset-all" type="button" style="font-size:0.8rem;">Erase all</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="portal-shell">
+    <header>
+      <h1 class="portal-h1">Accounting</h1>
+      <p class="portal-sub">Invoices, what's outstanding and what's overdue. Due dates appear on the schedule.</p>
+    </header>
+    <section class="portal-section" aria-label="Totals">
+      <div class="overview" id="invoice-totals"></div>
+    </section>
+    <section class="portal-section" aria-labelledby="inv-h">
+      <h2 id="inv-h">Invoices</h2>
+      <div class="panel table-wrap">
+        <table class="ptable" id="invoice-table">
+          <thead><tr>
+            <th scope="col">Invoice</th><th scope="col">Client</th><th scope="col">Issued</th>
+            <th scope="col">Due</th><th scope="col">Amount</th><th scope="col">Status</th><th scope="col"></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <details class="adder" id="inv-builder">
+        <summary>New invoice</summary>
+        <div class="adder-body">
+          <form class="portal-form" id="build-invoice" novalidate>
+            <div class="field">
+              <label for="bi-client">Client</label>
+              <select id="bi-client" name="clientId" required></select>
+            </div>
+            <div class="field">
+              <label for="bi-number">Invoice number</label>
+              <input id="bi-number" name="number" type="text" required>
+            </div>
+            <div class="field">
+              <label for="bi-issued">Issued</label>
+              <input id="bi-issued" name="issued" type="date" required>
+            </div>
+            <div class="field">
+              <label for="bi-due">Due</label>
+              <input id="bi-due" name="due" type="date" required>
+            </div>
+
+            <div class="field field-wide">
+              <label>What it's for</label>
+              <div class="inv-items" id="bi-items"></div>
+              <div class="inv-items-foot">
+                <button class="btn btn-ghost btn-mini" type="button" id="bi-add">+ Add line</button>
+                <select id="bi-preset" aria-label="Add a common line">
+                  <option value="">Add a common line…</option>
+                </select>
+                <span class="inv-total">Total <b id="bi-total">£0.00</b></span>
+              </div>
+            </div>
+
+            <div class="field field-wide">
+              <label for="bi-notes">Note to the client <span class="optional">(optional)</span></label>
+              <textarea id="bi-notes" name="notes" rows="2" placeholder="e.g. Thanks for having us. Your gallery stays live until 10 January."></textarea>
+            </div>
+            <div class="field field-wide">
+              <label for="bi-payment">How to pay</label>
+              <textarea id="bi-payment" name="payment" rows="3" placeholder="Bank transfer to: Jolero Media&#10;Sort code: 00-00-00&#10;Account number: 00000000"></textarea>
+              <label class="agree-row"><input type="checkbox" id="bi-save-payment"> <span>Use these details on every new invoice</span></label>
+              <p class="hint">Until the bank account is open, leave this empty and the invoice says bank details will follow.</p>
+            </div>
+
+            <p class="login-msg field-wide" id="bi-msg" role="status" aria-live="polite" hidden></p>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Save invoice</button>
+              <button class="btn btn-ghost" type="button" id="bi-preview">Preview PDF</button>
+            </div>
+          </form>
+        </div>
+      </details>
+    </section>
+
+    <!-- ================= INCOME & EXPENSES ================= -->
+    <section class="portal-section" aria-labelledby="ledger-h">
+      <h2 id="ledger-h">Income &amp; expenses</h2>
+
+      <div class="cal-bar">
+        <label class="switcher" for="tax-year">Tax year
+          <select id="tax-year"></select>
+        </label>
+        <div class="cal-actions">
+          <button class="btn btn-ghost" type="button" id="export-ledger">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="overview" id="ledger-totals"></div>
+
+      <!-- Month-by-month trend: income vs expenses bars + profit -->
+      <div class="panel" id="monthly-panel" hidden>
+        <p class="monthly-title">Month by month</p>
+        <div class="month-list" id="monthly-breakdown"></div>
+      </div>
+
+      <div class="panel table-wrap">
+        <table class="ptable" id="ledger-table">
+          <thead><tr>
+            <th scope="col">Date</th><th scope="col">Description</th><th scope="col">Category</th>
+            <th scope="col">Client</th><th scope="col">Amount</th><th scope="col"></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <p class="preview-note">
+        <strong>For tax.</strong> Paid invoices flow in automatically as income. Only add
+        things that aren't invoiced (sales, and every expense). UK tax years run
+        6&nbsp;April to 5&nbsp;April. Export CSV gives your accountant the lot in one file.
+      </p>
+
+      <details class="adder">
+        <summary>Add income / expense</summary>
+        <div class="adder-body">
+          <form class="portal-form" id="add-tx">
+            <div class="field">
+              <label for="ntx-kind">Type</label>
+              <select id="ntx-kind" name="kind" required>
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ntx-date">Date</label>
+              <input id="ntx-date" name="date" type="date" required>
+            </div>
+            <div class="field field-wide">
+              <label for="ntx-desc">Description</label>
+              <input id="ntx-desc" name="description" type="text" placeholder="e.g. Lens hire for Fight Night" required>
+            </div>
+            <div class="field">
+              <label for="ntx-cat">Category</label>
+              <select id="ntx-cat" name="category" required></select>
+            </div>
+            <div class="field">
+              <label for="ntx-amount">Amount (£)</label>
+              <input id="ntx-amount" name="amount" type="number" min="0.01" step="0.01" required>
+            </div>
+            <div class="form-actions"><button class="btn btn-primary" type="submit">Add to ledger</button></div>
+          </form>
+        </div>
+      </details>
+
+      <details class="adder">
+        <summary>Import from spreadsheet (CSV)</summary>
+        <div class="adder-body">
+          <div class="portal-form">
+            <div class="field field-wide">
+              <label for="csv-file">Choose a .csv file</label>
+              <input id="csv-file" type="file" accept=".csv,text/csv">
+            </div>
+            <p class="hint field-wide">
+              Export your sheet as CSV from Excel / Google Sheets / Numbers (File → Download → CSV).
+              Expected columns: <strong>Date, Description, Amount</strong>, plus optional
+              <strong>Type</strong> (income/expense) and <strong>Category</strong>. If there's no
+              Type column, negative amounts are treated as expenses. Dates can be
+              YYYY-MM-DD or DD/MM/YYYY. Re-importing the same file won't create duplicates.
+            </p>
+            <div class="field-wide" id="csv-preview" hidden></div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="button" id="csv-import-btn" hidden>Import rows</button>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <!-- Edit an income/expense entry -->
+  <dialog class="pdialog" id="tx-dialog" aria-labelledby="txd-title">
+    <div class="pdialog-head">
+      <h3 id="txd-title">Entry</h3>
+      <button class="pdialog-close" type="button" data-close="tx-dialog" aria-label="Close">&times;</button>
+    </div>
+    <div class="pdialog-body">
+      <form class="portal-form" id="tx-form">
+        <input type="hidden" name="id">
+        <div class="field">
+          <label for="txd-kind">Type</label>
+          <select id="txd-kind" name="kind">
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="txd-date">Date</label>
+          <input id="txd-date" name="date" type="date" required>
+        </div>
+        <div class="field field-wide">
+          <label for="txd-desc">Description</label>
+          <input id="txd-desc" name="description" type="text" required>
+        </div>
+        <div class="field">
+          <label for="txd-cat">Category</label>
+          <select id="txd-cat" name="category"></select>
+        </div>
+        <div class="field">
+          <label for="txd-amount">Amount (£)</label>
+          <input id="txd-amount" name="amount" type="number" min="0.01" step="0.01" required>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Save entry</button>
+          <button class="btn btn-ghost" type="button" data-close="tx-dialog">Cancel</button>
+          <button class="btn btn-ghost" type="button" id="txd-delete">Delete</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <footer class="portal-foot">Jolero Media · internal · Phase 1/4 preview running on mock data</footer>
+
+  <script src="../../theme.js?v=20261114"></script>
+  <script src="../supabase-config.js?v=20261013b"></script>
+  <script src="../auth.js?v=20261026"></script>
+  <script src="../data.js?v=20261105"></script>
+  <script src="../store.js?v=20261108"></script>
+  <script src="../pdf.js?v=20261108"></script>
+  <script src="../admin.js?v=20261109"></script>
+  <script src="../invoice-builder.js?v=1"></script>
+
+  <!-- Set/change your own admin password. Requires a live session, so it can
+       only ever change the account you are signed in as. autocomplete
+       "new-password" makes browsers and password managers offer to generate a
+       strong one and save it — which is a better password than anyone types. -->
+  <dialog class="pdialog" id="pw-dialog">
+    <form method="dialog" id="pw-form">
+      <h2>Set your password</h2>
+      <p class="pdialog-note">
+        For the admin side only. Clients always sign in with a one-time link.
+        Let your browser generate and save one. It'll be stronger than anything
+        you'd invent.
+      </p>
+      <label class="field">
+        <span>New password</span>
+        <input type="password" id="pw-new" autocomplete="new-password" minlength="12" required
+               placeholder="At least 12 characters">
+      </label>
+      <label class="field">
+        <span>Confirm</span>
+        <input type="password" id="pw-confirm" autocomplete="new-password" minlength="12" required
+               placeholder="Type it again">
+      </label>
+      <p class="login-msg" id="pw-msg" role="status" aria-live="polite" hidden></p>
+      <div class="pdialog-actions">
+        <button class="btn btn-ghost" type="button" id="pw-cancel">Cancel</button>
+        <button class="btn btn-primary" type="button" id="pw-save">Save password</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
